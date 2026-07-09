@@ -1,0 +1,35 @@
+output_dir: "D:/3D_RPFM/storage/processed/v4_1_identifiability_data_rescue_20260629"
+previous_v4_root: "D:/3D_RPFM/storage/processed/v4_rescue_patch_semantics_20260629"
+v3_root: "D:/3D_RPFM/storage/processed/v3_1_residual_decontamination_20260628"
+abc_root: "D:/3D_RPFM/storage/raw/regulatory/nasser_2021/ABC-Output"
+re2g_root: "D:/3D_RPFM/storage/raw/re2g"
+sting_root: "D:/3D_RPFM/storage/processed/v2_sting_benchmark_20260625"
+beesting_root: "D:/3D_RPFM/storage/processed/v2_sting_benchmark_20260625"
+base_editing_root: "D:/3D_RPFM/storage/raw/variant_effect"
+mpra_root: "D:/3D_RPFM/storage/raw/mpra"
+qtl_root: "D:/3D_RPFM/storage/raw/qtl"
+motif_root: "D:/3D_RPFM/storage/raw/motif"
+sequence_model_delta_root: "D:/3D_RPFM/storage/raw/sequence_model_delta"
+allele_specific_root: "D:/3D_RPFM/storage/raw/allele_specific"
+contact_root: "D:/3D_RPFM/storage/processed/v3_3_source_aware_contact_gating_final_20260629"
+canonical_build: "GRCh38"
+allow_liftover: true
+seed: 20260629
+gates:
+  min_q_positive_count: 100
+  min_q_assayed_nonassignable_count: 300
+  min_q_query_count: 200
+  min_variant_effect_positive_count: 50
+  min_variant_effect_nonhit_count: 100
+  min_variant_effect_available_fraction: 0.05
+  min_pair_positive_count: 100
+  min_pair_nonhit_count: 500
+  min_pair_query_count: 300
+  min_multigene_query_fraction: 0.30
+  min_median_candidates_per_query: 2.0
+  min_direct_supported_query_fraction: 0.10
+  min_direct_supported_nonhits: 500
+  min_abc_available_fraction: 0.50
+  min_distance_matched_positive_count: 100
+  min_distance_matched_nonhit_count: 300
+  min_distance_matched_query_count: 200

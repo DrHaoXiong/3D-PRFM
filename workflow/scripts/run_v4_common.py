@@ -1,0 +1,22 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from rpfm.domain.v4 import load_v4_config, run_v4_step
+
+
+def run_step(step: str) -> None:
+    parser = argparse.ArgumentParser(description=f"Run 3D-RPFM V4 step: {step}")
+    parser.add_argument(
+        "--config",
+        default="/mnt/d/3D_RPFM/public/config/v4_rescue_patch_semantics_20260629.yaml",
+    )
+    parser.add_argument("--output-dir")
+    args = parser.parse_args()
+    config = load_v4_config(args.config)
+    if args.output_dir:
+        config = type(config)(**{**config.__dict__, "output_dir": Path(args.output_dir)})
+    decision = run_v4_step(config, step, command=[f"run_v4_{step}.py", "--config", args.config])
+    print(json.dumps(decision, indent=2, sort_keys=True))

@@ -1,0 +1,143 @@
+schema_version: "2.0.0"
+random_seed: 20260620
+
+alpha_qc:
+  min_retained_alpha_mass: 0.95
+  sensitivity_thresholds: [0.90, 0.99]
+  mass_tolerance: 1.0e-12
+
+summary_statistics_qc:
+  maf_threshold: 0.01
+  info_threshold: 0.80
+  info_sensitivity_threshold: 0.60
+  max_pz_delta_log10: 1.0
+  pz_warning_delta_log10: 0.20
+  primary_autosomes_only: true
+  exclude_mhc_from_primary: true
+  mhc_grch37: "6:25000000-34000000"
+  allele_frequency_warning_difference: 0.05
+  allele_frequency_exclusion_difference: 0.10
+
+assignment:
+  temperature: 1.0
+  call_threshold: 0.80
+  candidate_window_bp: 1000000
+  candidate_window_sensitivity_bp: [500000, 2000000]
+  confidence_interpretation: experimental_domain_assignment_confidence
+
+training:
+  training_unit: experimentally_assayed_element_gene_pair
+  model: l2_regularized_logistic
+  calibration_fraction: 0.20
+  outer_folds: 5
+  regularization_grid: [0.01, 0.1, 1.0, 10.0]
+  min_assay_completeness: 0.80
+  min_calibration_class_count: 50
+  min_temperature_queries: 50
+  gasperini_external_only: true
+  pseudo_variant_primary_training: false
+
+phase4b:
+  artifact_version: "phase4b-selective-assignment/1.0.0"
+  preserve_schema_version: "2.0.0"
+  candidate_window_bp: 1000000
+  discrimination:
+    model: l2_logistic
+    min_assay_completeness: 0.80
+    min_assayed_candidates: 2
+    require_top1_assayed: true
+    require_top2_assayed: true
+    min_effective_positive_queries: 50
+    min_effective_negative_queries: 50
+  coverage_gate:
+    distance_only_floor: 0.25
+    formula: "I(G_nonempty)*(1-missingness)*assay_quality*(0.25+0.75*(1-distance_only_fraction))"
+  domain_gate:
+    estimator: robust_scaled_knn
+    default_k: 15
+    minimum_reference_queries: 100
+    robust_range_quantiles: [0.01, 0.99]
+    in_domain_knn_percentile_max: 0.90
+    weak_domain_knn_percentile_max: 0.99
+    in_domain_out_of_range_fraction_max: 0.10
+    weak_domain_out_of_range_fraction_max: 0.25
+    unassessable_missing_fraction: 0.20
+  signal_domain:
+    min_assessable_alpha_mass: 0.80
+    strong_ood_alpha_mass: 0.50
+    weak_ood_alpha_mass: 0.20
+  external_validation:
+    gasperini_policy: previously_exposed_revalidation_only
+    confirmatory_primary: Schraivogel_TAP-seq_K562
+    confirmatory_role: independent_study_same_cell_type
+    cross_cell_type_validation_available: false
+    hct116_screen_available: false
+    min_confirmatory_positive_pairs: 20
+    min_confirmatory_nonhit_pairs: 200
+    grouped_bootstrap_replicates: 2000
+    freeze_manifest_required: true
+  replacement_gate:
+    conditional_auprc_noninferiority_margin_vs_abc: 0.02
+    selective_risk_coverage: 0.50
+    minimum_assignment_threshold_coverage: 0.10
+    allow_scientific_failure: true
+
+path_building:
+  canonical_build: GRCh38
+  candidate_sources: [contact, pchic, abc, distance]
+  preserve_raw_evidence: true
+  distance_promoter_only: true
+  projection_features: [mapping_confidence, coverage_score, assay_quality]
+  nonnegative_transform: log1p
+
+ld_reference_stability:
+  require_both_references_qc_for_high_confidence: true
+  max_total_variation: 0.20
+  max_jensen_shannon: 0.05
+  min_top3_jaccard: 0.6666666666666666
+  max_unassigned_delta: 0.10
+  require_top_gene_agreement: true
+
+ld_qc:
+  max_symmetry_error: 1.0e-8
+  max_diagonal_error: 1.0e-6
+  max_allele_frequency_difference: 0.10
+  min_variant_overlap: 0.95
+  allow_psd_repair: false
+
+ld_shrinkage:
+  transform: diagonal_only
+  formula: "R_lambda=(1-lambda)R+lambda*I"
+  nearest_psd_prohibited: true
+  lambda_grid: [0.0, 0.005, 0.01, 0.015, 0.02, 0.03, 0.04, 0.05, 0.075, 0.10]
+  selection: smallest_lambda_passing_all_gates
+  max_z_ld_outlier_fraction: 0.01
+  min_cs_purity: 0.50
+  min_retained_alpha_mass: 0.95
+  require_susie_convergence: true
+  require_lambda_sensitivity: true
+  interpretation:
+    primary_max_lambda: 0.02
+    strong_sensitivity_max_lambda: 0.05
+    cautious_max_lambda: 0.10
+
+panukbb_pilot:
+  population: EUR
+  genome_wide_p: 5.0e-8
+  max_variants_per_locus: 5000
+  minimum_variant_overlap: 0.95
+  representative_locus_count: 30
+  trait_quotas:
+    GCST90002316: 7
+    GCST90002357: 7
+    GCST90002388: 8
+    GCST90002402: 8
+  packed_dtype: float64
+  packed_order: numpy_triu_indices_row_major
+  cloud_region: us-east-1
+  permit_local_blockmatrix_read: false
+
+paths:
+  results_dir: results
+  provenance_dir: results/provenance
+  susie_script: r/susie_rss.R

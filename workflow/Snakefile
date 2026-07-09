@@ -1,0 +1,7 @@
+configfile: "config/config.example.yaml"
+
+include: "rules/toy.smk"
+
+rule all:
+    input:
+        config["paths"]["results_dir"] + "/toy.json"

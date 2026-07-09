@@ -1,0 +1,50 @@
+schema_version: "1.0.0"
+policy: public_data_only
+genome_build: GRCh38
+
+traits:
+  - trait_id: platelet_count
+    tier: 1A
+    accession: GCST004603
+    role: calibration_and_primary_performance
+    download_url: null
+    sha256: null
+  - trait_id: lymphocyte_count
+    tier: 1A
+    accession: GCST004627
+    role: calibration_and_primary_performance
+    download_url: null
+    sha256: null
+  - trait_id: ibd
+    tier: 1B
+    accession: GCST004131
+    role: immune_disease_benchmark
+    download_url: null
+    sha256: null
+  - trait_id: height
+    tier: 2
+    accession: GCST006901
+    role: external_generalization
+    download_url: null
+    sha256: null
+  - trait_id: schizophrenia
+    tier: 3
+    accession: GCST90128471
+    role: demonstration_only
+    ancestry_requirement: EUR_only
+    download_url: null
+    sha256: null
+  - trait_id: diabetic_retinopathy
+    tier: 3
+    accession: FinnGen_R13_DM_RETINOPATHY
+    sensitivity_accession: FinnGen_R13_DM_RETINOPATHY_EXMORE
+    role: demonstration_only
+    download_url: https://storage.googleapis.com/finngen-public-data-r13/summary_stats/finngen_R13_DM_RETINOPATHY.gz
+    sha256: null
+
+ld:
+  source: 1000_Genomes_30x_GRCh38_EUR
+  role: reproducibility_default
+  download_url: null
+  sha256: null
+

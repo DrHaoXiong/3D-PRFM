@@ -1,0 +1,33 @@
+output_dir: "D:/3D_RPFM/storage/processed/v4_rescue_patch_semantics_20260629"
+v3_root: "D:/3D_RPFM/storage/processed/v3_3_selected_contact_v3_2_rerun_standard_20260629"
+benchmark_roots:
+  sting_beesting: "D:/3D_RPFM/storage/raw/sting_beesting"
+  encode_re2g: "D:/3D_RPFM/storage/processed/v3_1_residual_decontamination_20260628"
+  fulco: "D:/3D_RPFM/storage/raw/fulco"
+  gasperini: "D:/3D_RPFM/storage/raw/gasperini"
+evidence_roots:
+  abc: "D:/3D_RPFM/storage/raw/abc"
+  re2g: "D:/3D_RPFM/storage/raw/re2g"
+  contact: "D:/3D_RPFM/storage/processed/v3_3_source_aware_contact_gating_final_20260629"
+  variant_effect: "D:/3D_RPFM/storage/raw/variant_effect"
+  qtl: "D:/3D_RPFM/storage/raw/qtl"
+evaluation:
+  primary_delta: "M5_minus_M2"
+  bootstrap_group: "query"
+  n_bootstrap: 500
+  ci_alpha: 0.05
+gates:
+  min_primary_positive_count: 100
+  min_primary_nonhit_count: 500
+  min_primary_query_count: 300
+  min_direct_supported_query_fraction: 0.10
+  min_direct_supported_positives: 100
+  min_direct_supported_nonhits: 500
+  min_abc_available_fraction: 0.50
+  max_delta_auprc_ci_width: 0.05
+model:
+  baseline_model: "l2_logistic"
+  residual_model: "l2_logistic"
+  calibration: "platt_if_identifiable"
+  split_strategy: "query_grouped_or_chromosome_blocked"
+  random_seed: 20260629

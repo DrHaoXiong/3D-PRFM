@@ -1,0 +1,135 @@
+schema_version: "1.0.0"
+
+references:
+  grch37:
+    assembly: GRCh37
+    ucsc_name: hg19
+    fasta_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz
+    fasta_md5: 806c02398f5ac5da8ffd6da2d1d5d1a9
+  grch38:
+    assembly: GRCh38
+    ucsc_name: hg38
+    fasta_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
+    fasta_md5: 1c9dcaddfa41027f17cd8f7a82c7293b
+  liftover:
+    source: hg19
+    target: hg38
+    chain_url: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz
+    chain_md5: 35887f73fe5e2231656504d1f6430900
+    license_url: https://genome.ucsc.edu/license/EULA.pdf
+
+ld_reference:
+  name: 1000G_30x_GRCh38_phased
+  release_directory: https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV
+  vcf_template: 1kGP_high_coverage_Illumina.chr{chrom}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz
+  manifest: 20220804_manifest.txt
+  manifest_url: https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/20220804_manifest.txt
+  population_panel_url: https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/integrated_call_samples_v3.20130502.ALL.panel
+  ancestry: EUR
+  expected_unrelated_eur_samples: 503
+  chromosomes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+
+pan_ukbb_ld:
+  population: EUR
+  coordinate_build: GRCh37
+  matrix_type: dosage_based_covariate_adjusted_signed_pearson_r
+  radius_bp: 10000000
+  block_size: 4096
+  variant_count: 23960350
+  matrix_uri: s3://pan-ukb-us-east-1/ld_release/UKBB.EUR.ldadj.bm
+  variant_index_uri: s3://pan-ukb-us-east-1/ld_release/UKBB.EUR.ldadj.variant.ht
+  allele_frequency_uri: s3://pan-ukb-us-east-1/ld_release/UKBB.EUR.ldscore.ht
+  documentation_commit: 2dea609c1daf3db374f0fd95c7c99f0647a3df36
+  documentation_url: https://github.com/atgu/ukbb_pan_ancestry/blob/2dea609c1daf3db374f0fd95c7c99f0647a3df36/website/docs/ld.md
+
+ldetect_eur_blocks:
+  coordinate_build: GRCh37
+  repository_commit: ac125e47bf7ff3e90be31f278a7b6a61daaba0dc
+  url: https://api.bitbucket.org/2.0/repositories/nygcresearch/ldetect-data/src/ac125e47bf7ff3e90be31f278a7b6a61daaba0dc/EUR/fourier_ls-all.bed
+  sha256: b6cb0a108b88bc56d4a4b19f3e5c5a4b75562e346d0e096d286c228d4d6a1561
+
+external_validation:
+  morris_2023_sting_beesting:
+    geo_accession: GSE171452
+    pmid: 37104581
+    doi: 10.1126/science.adh7699
+    publication: Morris et al. Science 2023
+    role: heldout_task_matched_benchmark_candidate
+    cell_context: erythroid_progenitor_or_K562_related
+    genome_build: unknown_in_geo_metadata_requires_detection
+    geo_page_url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE171452
+    supplementary_files_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE171nnn/GSE171452/suppl/
+    pmc_article_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10518238/
+    pmc_supplementary_tables:
+      base_url: https://pmc.ncbi.nlm.nih.gov/articles/instance/10518238/bin/
+      download_note: CloudPMC may require proof-of-work cookie for programmatic xlsx downloads.
+      tables:
+        - name: NIHMS1931649-supplement-Supplementary_table_1.xlsx
+          role: GWAS_variant_and_targeting_metadata
+          contains_positive_labels: false
+          contains_assayed_nonhits: false
+        - name: NIHMS1931649-supplement-Supplementary_table_2.xlsx
+          role: CRISPRi_system_validation
+          contains_positive_labels: false
+          contains_assayed_nonhits: false
+        - name: NIHMS1931649-supplement-Supplementary_table_3.xlsx
+          role: primary_STING_beeSTING_processed_label_source
+          primary_label_sheets:
+            - Table S3F
+            - Table S3G
+            - Table S3M
+          label_rule: positive if reported Q-value <= 0.05; assayed_nonhit if reported Q-value > 0.05
+          contains_positive_labels: true
+          contains_assayed_nonhits: true
+        - name: NIHMS1931649-supplement-Supplementary_table_4.xlsx
+          role: trans_network_analyses
+          contains_positive_labels: unknown
+          contains_assayed_nonhits: unknown
+    small_files:
+      - GSE171452_BeeSTINGseq_GDO_barcodes.txt.gz
+      - GSE171452_BeeSTINGseq_HTO_barcodes.txt.gz
+      - GSE171452_GDO_barcodes.txt.gz
+      - GSE171452_HTO_barcodes.txt.gz
+      - GSE171452_STINGseq-v2_ADT_barcodes.txt.gz
+      - GSE171452_STINGseq-v2_GDO_barcodes.txt.gz
+      - GSE171452_STINGseq-v2_HTO_barcodes.txt.gz
+      - filelist.txt
+    raw_archive:
+      name: GSE171452_RAW.tar
+      size_note: approximately_4_7GB
+      download_policy: manual_only_large_raw_not_downloaded
+    abc_baseline:
+      resource: Nasser2021_Full_ABC_Output_Predictions_AvgHiC
+      local_manifest: D:/3D_RPFM/storage/raw/regulatory/nasser_2021/ABC-Output/download_manifest.json
+      matching_rule: hg19 query point overlaps ABC enhancer interval and candidate HGNC symbol equals TargetGene
+      missing_score_policy: leave_missing_as_NA_not_zero
+      default_contexts:
+        - K562-Roadmap
+        - erythroblast-Corces2016
+        - megakaryocyte-erythroid_progenitor-Corces2016
+    sprint_policy:
+      no_training: true
+      no_tuning: true
+      no_performance_claim: true
+      heldout_status_default: untouched
+  schraivogel_2020_tapseq:
+    geo_accession: GSE135497
+    pmcid: PMC7610614
+    pmid: 32483332
+    doi: 10.1038/s41592-020-0837-5
+    cell_type: K562
+    screen_build: GRCh37
+    role: confirmatory_independent_study_same_cell_type
+    cross_cell_type_validation: false
+    supplementary_files_url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7610614/supplementaryFiles
+    supplementary_zip_sha256: c4ae957dd785205b28f3988e98abab4c82e345dccbc170dabe0b1f360439f041
+    geo_filelist_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE135nnn/GSE135497/suppl/filelist.txt
+    geo_filelist_sha256: 60ab27976da96c32a77841113362aaeb777e0cba7f42468a5ff1a812d1744714
+    analysis_repository: https://github.com/argschwind/TAPseq_manuscript.git
+    analysis_repository_commit: 03fa689bcbfc8a5341ca6306f76bd98cd8ec9931
+    label_source: Table_S3
+    assayed_universe_sources:
+      - Table_S2_enhancer_libraries
+      - GEO_TASC_SCREEN_perturbation_status
+      - published_chr8_chr11_screen_GTFs
+    control_positive_pairs_excluded: 3
