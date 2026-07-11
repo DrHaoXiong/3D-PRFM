@@ -21,6 +21,8 @@ from rpfm.domain.v3_3b import V33BFeasibilityConfig, run_v3_3b_intact_hic_residu
 from rpfm.domain.v4 import load_v4_config, run_v4_step
 from rpfm.domain.v4_1 import load_v4_1_config, run_v4_1_step
 from rpfm.domain.v4_2 import V42DryRunConfig, run_v4_2_download_manifest_dry_run
+
+
 from rpfm.domain.v4_2b import (
     V42BQtlMpraDryRunConfig,
     run_v4_2b_qtl_mpra_file_selection_dry_run,
@@ -100,6 +102,10 @@ from rpfm.domain.v4_22 import (
     V422FormalSetEfficiencyConfig,
     run_v4_22_formal_set_efficiency,
 )
+from rpfm.domain.v4_23 import (
+    V423ConformalRiskControlConfig,
+    run_v4_23_conformal_risk_control,
+)
 from rpfm.errors import RPFMError
 from rpfm.finemap import LambdaFit, build_signal_contract, qc_susie_alpha, write_signal_contract
 from rpfm.ingest import harmonize_sumstats_file, qc_sumstats_file
@@ -127,6 +133,9 @@ from rpfm.pilot import (
     run_v3_gwas_integration_pilot,
 )
 from rpfm.runtime import archive_code_snapshot, create_run_manifest, write_manifest
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 
 def _read_json(path: str | Path) -> dict[str, object]:
@@ -914,6 +923,18 @@ def _cmd_v4_22_formal_set_efficiency(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_v4_23_conformal_risk_control(args: argparse.Namespace) -> int:
+    config = V423ConformalRiskControlConfig(
+        output_dir=Path(args.output_dir),
+        v417_output_dir=Path(args.v417_output_dir),
+        v419_output_dir=Path(args.v419_output_dir),
+        ledger_dir=Path(args.ledger_dir),
+        track_b_source_id=args.track_b_source_id,
+    )
+    run_v4_23_conformal_risk_control(config, command=sys.argv)
+    return 0
+
+
 def _cmd_export_toy_model(args: argparse.Namespace) -> int:
     write_toy_model(args.output)
     return 0
@@ -1385,7 +1406,7 @@ def build_parser() -> argparse.ArgumentParser:
         v4 = subparsers.add_parser(command_name, help=f"run V4 rescue sprint step: {step}")
         v4.add_argument(
             "--config",
-            default="/mnt/d/3D_RPFM/public/config/v4_rescue_20260629.yaml",
+            default=str(PROJECT_ROOT / "config" / "v4_rescue_20260629.yaml"),
         )
         v4.add_argument("--output-dir")
         v4.set_defaults(func=_cmd_v4_step, v4_step=step)
@@ -1409,7 +1430,7 @@ def build_parser() -> argparse.ArgumentParser:
         v4_1 = subparsers.add_parser(command_name, help=f"run V4.1 data-rescue step: {step}")
         v4_1.add_argument(
             "--config",
-            default="/mnt/d/3D_RPFM/public/config/v4_1_identifiability_data_rescue_20260629.yaml",
+            default=str(PROJECT_ROOT / "config" / "v4_1_identifiability_data_rescue_20260629.yaml"),
         )
         v4_1.add_argument("--output-dir")
         v4_1.set_defaults(func=_cmd_v4_1_step, v4_1_step=step)
@@ -2133,7 +2154,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     v4_20_eval.add_argument(
         "--v419-output-dir",
-        default="/mnt/d/3D_RPFM/storage/processed/v4_19_query_objective_rescue_20260701",
+        default="/mnt/d/3D_RPFM/storage/processed/v4_19_query_objective_rescue_20260711_lineage",
     )
     v4_20_eval.add_argument("--target-coverages", default="0.80,0.90,0.95")
     v4_20_eval.add_argument("--min-concentrated-queries", type=int, default=50)
@@ -2215,6 +2236,34 @@ def build_parser() -> argparse.ArgumentParser:
     v4_22_eval.add_argument("--useful-set-fraction", type=float, default=0.50)
     v4_22_eval.add_argument("--useful-set-max-size", type=int, default=5)
     v4_22_eval.set_defaults(func=_cmd_v4_22_formal_set_efficiency)
+
+    v4_23_eval = subparsers.add_parser(
+        "v4-23-conformal-risk-control",
+        help=(
+            "run Mondrian split-conformal coverage and Learn-then-Test selective risk "
+            "control with a matched-guarantee-level efficiency comparison against the "
+            "frozen distance/ABC baseline (see "
+            "docs/v4_23_conformal_risk_control_preregistration_20260711.md)"
+        ),
+    )
+    v4_23_eval.add_argument(
+        "--output-dir",
+        default="/mnt/d/3D_RPFM/storage/processed/v4_23_conformal_risk_control_20260711_r1_r5_complete",
+    )
+    v4_23_eval.add_argument(
+        "--v417-output-dir",
+        default="/mnt/d/3D_RPFM/storage/processed/v4_17_calibration_source_controls_20260630",
+    )
+    v4_23_eval.add_argument(
+        "--v419-output-dir",
+        default="/mnt/d/3D_RPFM/storage/processed/v4_19_query_objective_rescue_20260701",
+    )
+    v4_23_eval.add_argument(
+        "--ledger-dir",
+        default="/mnt/d/3D_RPFM/storage/processed/v4_23_track_b_ledger_20260711",
+    )
+    v4_23_eval.add_argument("--track-b-source-id", default="")
+    v4_23_eval.set_defaults(func=_cmd_v4_23_conformal_risk_control)
 
     harmonize = subparsers.add_parser(
         "harmonize", help="liftover and reference-normalize Stage-1 summary statistics"

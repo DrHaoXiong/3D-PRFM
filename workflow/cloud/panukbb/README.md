@@ -6,7 +6,7 @@ to the public `pan-ukb-us-east-1` bucket and write access only to the selected
 user-owned staging prefix.
 
 Create the frozen environment from `environment.yml`, then install the local
-3D-RPFM source package into that environment with `pip install /path/to/3D-RPFM`.
+3D-RPFM source package into that environment with `pip install /path/to/private`.
 Each job processes one request:
 
 `environment.resolved.yml` records the dependency versions used by the local
@@ -15,7 +15,7 @@ the checked-out source snapshot must be installed separately.
 
 ```bash
 export AWS_REGION=us-east-1
-export RPFM_PROJECT_ROOT=/opt/3D_RPFM/public
+export RPFM_PROJECT_ROOT=/opt/3D_RPFM/private
 bash workflow/cloud/panukbb/run_locus_job.sh \
   s3://YOUR-STAGING-BUCKET/panukbb-pilot/requests/pilot_000....tsv.gz \
   s3://YOUR-STAGING-BUCKET/panukbb-pilot/results/pilot_000... \

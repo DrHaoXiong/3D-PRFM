@@ -29,6 +29,14 @@ Implemented and testable:
 - v3 baseline-plus-gated-residual scoring, where distance/ABC/promoter features
   form a frozen baseline and direct regulatory evidence can only act as a gated
   residual increment.
+- v4.23 query-exclusive Mondrian split-conformal coverage and Learn-then-Test
+  selective risk control. Formal eligibility is conditional on a frozen model,
+  disjoint calibration/evaluation queries, same-stratum representation and
+  exchangeability; empirical non-rejection is not called validation. Its
+  matched-guarantee-efficiency family is Bonferroni-corrected across the frozen
+  source × endpoint × stratum registry and is the shared evaluation instrument
+  for the task-matched denominator rescue tracked in
+  `docs/v4_23_conformal_risk_control_preregistration_20260711.md`).
 
 Phase 4b adds full-query reconstruction, a deterministic coverage gate, a
 robust-scaled kNN domain gate, and leakage-safe OOF discrimination. The current

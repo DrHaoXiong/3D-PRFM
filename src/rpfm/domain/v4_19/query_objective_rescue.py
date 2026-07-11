@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import math
 import os
 import re
@@ -316,11 +317,30 @@ def fit_query_models(
     if not np.allclose(out.loc[no_direct, "V419_query_score"], out.loc[no_direct, "M2_s0_score"]):
         raise ValueError("V4.19 no-direct gate invariant failed")
 
+    training_key_columns = [
+        column for column in ("dataset_id", "assay_context", "query_id") if column in out.columns
+    ]
+    training_query_keys = sorted(
+        out.loc[train, training_key_columns]
+        .astype("string")
+        .fillna("<NA>")
+        .agg("|".join, axis=1)
+        .unique()
+    )
+    training_query_fingerprint = hashlib.sha256(
+        "\n".join(training_query_keys).encode("utf-8")
+    ).hexdigest()
+
     artifact = {
         "schema_version": SCHEMA_VERSION,
         "model_type": "v4_19_query_softmax_residual",
         "training_role": "development_reference_not_external_only",
         "heldout_used_for_training_or_tuning": False,
+        "score_generation_mode": "frozen_model_holdout",
+        "model_training_query_fingerprint": training_query_fingerprint,
+        "model_training_query_key_columns": training_key_columns,
+        "model_training_query_count_fingerprint": len(training_query_keys),
+        "calibration_or_evaluation_labels_used_for_model_fit": False,
         "direct_features": DIRECT_FEATURES,
         "artifact_residualization_features": artifact_names,
         "direct_residualizer_coefficients": residualizer_coef.tolist(),

@@ -7,11 +7,14 @@ from pathlib import Path
 from rpfm.domain.v4_1 import load_v4_1_config, run_v4_1_step
 
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
 def run_step(step: str) -> None:
     parser = argparse.ArgumentParser(description=f"Run 3D-RPFM V4.1 step: {step}")
     parser.add_argument(
         "--config",
-        default="/mnt/d/3D_RPFM/public/config/v4_1_identifiability_data_rescue_20260629.yaml",
+        default=str(PROJECT_ROOT / "config" / "v4_1_identifiability_data_rescue_20260629.yaml"),
     )
     parser.add_argument("--output-dir")
     args = parser.parse_args()
